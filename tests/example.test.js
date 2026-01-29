@@ -33,6 +33,17 @@ describe("example.isPrime", () => {
     let result = numbers.map(isPrime)
     expect(result).toStrictEqual([true, true, false, true, false]);
   });
+  
+  // using each for make it easy
+  it.each([
+    { number: 2, result: true },
+    { number: 3, result: true },
+    { number: 4, result: false },
+    { number: 5, result: true },
+    { number: 6, result: false },
+  ])("if the isPrime function deal with array", ({ number, result }) => {
+    expect(isPrime(number)).toBe(result);
+  });
 
   it("if the isPrime function deal with filtered array", () => {
     let numbers = [2,3,4,5,6]
@@ -40,7 +51,6 @@ describe("example.isPrime", () => {
     expect(result).toContain(5);
     expect(result).not.toContain(7);
   });
-
 
   it("catch throw error", () => {
     const badcall = () => isPrime("2");
@@ -53,6 +63,11 @@ describe("example.isPrime", () => {
     let result = isPrime(2);
     expect(typeof result).toBe("boolean");
     expect(result).toBeTypeOf('boolean')
+  });
+
+  it("check the float vlaue", () => {
+    let result = isPrime(2.5);
+    expect(result).toBe(false);
   });
 
 })

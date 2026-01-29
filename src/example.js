@@ -7,6 +7,7 @@ export function longestWord(a, b) {
 
 export function isPrime(num) {
   if (typeof num !== 'number') throw new Error("input not a number")
+  if (!Number.isInteger(num)) return false
   if (num <= 1) return false
   
   for (let i = 2; i <= Math.sqrt(num); i++) {
